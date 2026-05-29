@@ -9,13 +9,15 @@ function App() {
         <ServiceCard
           title="Acompañamiento Preventivo"
           description="Asesorías periódicas para prolongar la vida útil y productividad de tu negocio."
-          image="https://via.placeholder.com/300x200"
+          // En ServiceCard.jsx, cambia la etiqueta <img> por:
+          <img src="https://placehold.co/300x200" alt={title} style={{ width: '100%', borderRadius: '4px' }} />
           serviceId="preventivo"
         />
         <ServiceCard
           title="Acompañamiento Correctivo"
           description="Resolvemos desafíos críticos que afecten la gestión de tu empresa."
-          image="https://via.placeholder.com/300x200"
+          // En ServiceCard.jsx, cambia la etiqueta <img> por:
+          <img src="https://placehold.co/300x200" alt={title} style={{ width: '100%', borderRadius: '4px' }} />
           serviceId="correctivo"
         />
       </div>
