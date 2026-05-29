@@ -1,17 +1,27 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
+/**
+ * ServiceCard: Este componente muestra la información de un servicio.
+ * Es reutilizable, por lo que podemos usarlo para mostrar tantos servicios como queramos
+ * pasando los datos como 'props'.
+ */
 const ServiceCard = ({ title, description, image, serviceId }) => {
   const navigate = useNavigate();
 
+  // Esta función maneja el clic en el botón.
+  // Su objetivo es guardar qué servicio eligió el usuario y llevarlo al formulario.
   const handleContact = () => {
-    // Guardamos el servicio seleccionado para que el formulario lo pueda leer después
+    // Usamos localStorage como un "puente" para que la página de contacto sepa qué servicio venía seleccionado.
     localStorage.setItem('selectedService', serviceId);
-    // Redirigimos a la ruta del formulario
+
+    // Saltamos a la ruta de contacto.
     navigate('/contacto');
   };
 
   return (
+    // Aplicamos estilos en línea (CSS inline) para asegurar que el diseño se vea bien
+    // independientemente de la configuración de Tailwind en el entorno de Docker.
     <div style={{
       maxWidth: '300px',
       border: '1px solid #ccc',
@@ -22,9 +32,14 @@ const ServiceCard = ({ title, description, image, serviceId }) => {
       textAlign: 'center',
       backgroundColor: 'white'
     }}>
-      <img src={image} alt={title} style={{ width: '100%', borderRadius: '4px' }} />
-      <h3>{title}</h3>
-      <p style={{ color: '#555', fontSize: '14px' }}>{description}</p>
+      {/* La imagen es cargada desde una URL estable para evitar errores de conexión */}
+      <img src="https://placehold.co/300x200" alt={title} style={{ width: '100%', borderRadius: '4px' }} />
+
+      {/* Título y descripción recibidos desde el padre (App.jsx) */}
+      <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', margin: '10px 0' }}>{title}</h3>
+      <p style={{ color: '#555', fontSize: '14px', marginBottom: '15px' }}>{description}</p>
+
+      {/* Botón de acción que activa la navegación al formulario */}
       <button
         style={{
           backgroundColor: '#2563eb',
