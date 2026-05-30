@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+// Importamos 'motion' para aplicar efectos visuales interactivos (hovers y crecimiento)
+import { motion } from 'framer-motion';
 
 /**
  * TestimonialCarousel: Ahora es un componente "autónomo".
@@ -48,17 +50,49 @@ const TestimonialCarousel = () => {
   const prev = () => setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', textAlign: 'center', padding: '20px', background: '#fff', borderRadius: '12px', boxShadow: '0 10px 15px rgba(0,0,0,0.1)' }}>
+    <div style={{ maxWidth: '600px', margin: '40px auto', textAlign: 'center', padding: '20px' }}>
       <h2 style={{ fontSize: '1.5rem', marginBottom: '20px' }}>Lo que dicen nuestros clientes</h2>
 
-      <div style={{ padding: '20px', minHeight: '150px' }}>
+      {/* Contenedor del testimonio principal con efecto de crecimiento (Zoom):
+          - whileHover: Al pasar el mouse, el recuadro crece un 5% (scale: 1.05).
+          - transition: Define una animación suave para el crecimiento y la sombra.
+      */}
+      <motion.div
+        whileHover={{ scale: 1.05, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        style={{
+          padding: '20px',
+          minHeight: '150px',
+          background: '#fff',
+          borderRadius: '12px',
+          boxShadow: '0 10px 15px rgba(0,0,0,0.1)',
+          overflow: 'hidden', // Asegura que el contenido se mantenga dentro si crece
+          cursor: 'default'
+        }}
+      >
         <p style={{ fontStyle: 'italic', fontSize: '1.1rem' }}>"{testimonials[currentIndex].body}"</p>
         <h4 style={{ marginTop: '15px', fontWeight: 'bold' }}>- {testimonials[currentIndex].title}</h4>
-      </div>
+      </motion.div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginTop: '20px' }}>
-        <button onClick={prev} style={{ padding: '8px 16px', cursor: 'pointer' }}>Anterior</button>
-        <button onClick={next} style={{ padding: '8px 16px', cursor: 'pointer' }}>Siguiente</button>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginTop: '30px' }}>
+        {/* Botones de navegación con efecto Hover integrado (Cambio de color):
+            - whileHover: Cambia a un gris oscuro profesional (#374151) al pasar el mouse.
+        */}
+        <motion.button
+          whileHover={{ backgroundColor: '#374151', color: 'white' }}
+          onClick={prev}
+          style={{ padding: '8px 16px', cursor: 'pointer', border: '1px solid #ccc', borderRadius: '4px', backgroundColor: '#fff', transition: 'background-color 0.3s ease' }}
+        >
+          Anterior
+        </motion.button>
+
+        <motion.button
+          whileHover={{ backgroundColor: '#374151', color: 'white' }}
+          onClick={next}
+          style={{ padding: '8px 16px', cursor: 'pointer', border: '1px solid #ccc', borderRadius: '4px', backgroundColor: '#fff', transition: 'background-color 0.3s ease' }}
+        >
+          Siguiente
+        </motion.button>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import ServiceCard from './components/ServiceCard';
 import TestimonialCarousel from './components/TestimonialCarousel';
 import Navbar from './components/Navbar';
@@ -19,7 +20,7 @@ function App() {
           Servicios Centro de Negocios
         </h1>
 
-        {/* Sección de Servicios con ID para navegación */}
+        {/* Sección de Servicios: Se mantiene la estructura que ya te funciona */}
         <div id="servicios" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '24px', marginBottom: '40px' }}>
           <ServiceCard
             title="Acompañamiento Preventivo"
@@ -36,12 +37,12 @@ function App() {
           />
         </div>
 
-        {/* Sección de Testimonios con ID para navegación */}
-        <div id="testimonios">
+        {/* Sección de Testimonios: Ahora el carrusel manejará sus propios efectos internos */}
+        <div id="testimonios" style={{ marginBottom: '60px' }}>
           <TestimonialCarousel />
         </div>
 
-        {/* Sección de Contacto (ID definido dentro del componente ContactForm) */}
+        {/* Sección de Contacto: Sin el espaciador gigante de 80vh */}
         <ContactForm />
 
       </main>
