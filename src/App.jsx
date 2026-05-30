@@ -1,4 +1,7 @@
 import ServiceCard from './components/ServiceCard';
+// 1. Importamos el componente de carrusel.
+// Como ahora se conecta solo a la API, no necesita recibir datos desde aquí.
+import TestimonialCarousel from './components/TestimonialCarousel';
 
 /**
  * App: Es el componente principal de nuestra aplicación.
@@ -23,7 +26,7 @@ function App() {
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '24px' }}>
 
         {/* Aquí usamos nuestro componente 'ServiceCard'.
-          Se le pasam los datos (props) para que sepa qué título y descripción poner.
+          Se le pasan los datos (props) para que sepa qué título y descripción poner.
           La imagen se maneja internamente dentro del componente ServiceCard.
         */}
         <ServiceCard
@@ -41,6 +44,14 @@ function App() {
           serviceId="correctivo"
         />
       </div>
+
+      {/* 3. Renderizamos el carrusel.
+        Nota: Ya no necesitamos pasarle la lista de testimonios como 'prop' porque
+        ahora el componente se encarga de buscarlos él mismo en la API.
+        Esta separación hace que nuestro código sea mucho más ordenado y fácil de administrar.
+      */}
+      <TestimonialCarousel />
+
     </main>
   )
 }
